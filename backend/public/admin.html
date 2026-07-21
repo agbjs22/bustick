@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero admin-hero">
+        <div>
+          <p class="eyebrow">Admin Portal</p>
+          <h1>Admin Dashboard</h1>
+          <p class="hero-copy">
+            Login as admin to monitor bookings, revenue, and buses, then add new routes from one clean dashboard.
+          </p>
+        </div>
+        <div class="hero-status nav-box">
+          <nav class="top-nav">
+            <a class="nav-link" href="/">Customer Dashboard</a>
+            <a class="nav-link active" href="/admin">Admin Dashboard</a>
+          </nav>
+          <span id="healthBadge" class="badge neutral">Checking database...</span>
+          <p>Admin login: <strong>admin / admin123</strong></p>
+        </div>
+      </header>
+
+      <section class="stats-grid customer-stats">
+        <article class="stat-card">
+          <span>Total Buses</span>
+          <strong id="totalBuses">0</strong>
+        </article>
+        <article class="stat-card">
+          <span>Active Bookings</span>
+          <strong id="activeBookings">0</strong>
+        </article>
+        <article class="stat-card">
+          <span>Customers</span>
+          <strong id="totalCustomers">0</strong>
+        </article>
+        <article class="stat-card">
+          <span>Paid Revenue</span>
+          <strong id="totalRevenue">Rs. 0</strong>
+        </article>
+      </section>
+
+      <main class="main-grid admin-layout">
+        <section class="panel stack-panel">
+          <div class="section-banner admin-banner">
+            <h2>Admin Login</h2>
+            <p>Use the seeded credentials to enter the management area.</p>
+          </div>
+          <div class="panel inner-panel">
+            <form id="adminLoginForm" class="grid-form compact-grid">
+              <label>
+                Username
+                <input type="text" id="adminUsernameInput" value="admin" required />
+              </label>
+              <label>
+                Password
+                <input type="password" id="adminPasswordInput" value="admin123" required />
+              </label>
+              <button type="submit" class="primary-btn">Login</button>
+            </form>
+            <p id="adminMessage" class="message"></p>
+            <div id="adminSession" class="selection-summary empty-state">Admin not logged in.</div>
+          </div>
+        </section>
+
+        <section class="panel stack-panel">
+          <div class="section-banner admin-banner">
+            <h2>Add New Bus</h2>
+            <p>Create a new route and make it available instantly.</p>
+          </div>
+          <div class="panel inner-panel">
+            <form id="addBusForm" class="grid-form">
+              <label>
+                Bus ID
+                <input type="text" id="busIdInput" placeholder="e.g. BUS550" required />
+              </label>
+              <label>
+                Bus Number
+                <input type="text" id="busNumberInput" placeholder="e.g. KA05AA0011" required />
+              </label>
+              <label>
+                Bus Name
+                <input type="text" id="busNameInput" required />
+              </label>
+              <label>
+                Origin
+                <input type="text" id="busOriginInput" required />
+              </label>
+              <label>
+                Destination
+                <input type="text" id="busDestinationInput" required />
+              </label>
+              <label>
+                Departure Time
+                <input type="text" id="busDepartureInput" placeholder="07:00 AM" required />
+              </label>
+              <label>
+                Arrival Time
+                <input type="text" id="busArrivalInput" placeholder="11:00 AM" required />
+              </label>
+              <label>
+                Travel Duration
+                <input type="text" id="busDurationInput" placeholder="4h 00m" required />
+              </label>
+              <label>
+                Bus Type
+                <input type="text" id="busTypeInput" placeholder="AC Sleeper" required />
+              </label>
+              <label>
+                Total Seats
+                <input type="number" id="busSeatsInput" min="1" required />
+              </label>
+              <label>
+                Price
+                <input type="number" id="busPriceInput" min="1" step="0.01" required />
+              </label>
+              <button type="submit" class="primary-btn">Add Bus</button>
+            </form>
+          </div>
+        </section>
+
+        <section class="panel stack-panel full-width-panel">
+          <div class="section-banner admin-banner">
+            <h2>System Summary</h2>
+            <p>Review buses and recent bookings in a simpler management view.</p>
+          </div>
+          <div class="panel inner-panel">
+            <div id="adminSummary" class="admin-summary empty-state">Login to load admin data.</div>
+            <div class="admin-split">
+              <div>
+                <h3>All Buses</h3>
+                <div id="adminBusList" class="card-list compact-list"></div>
+              </div>
+              <div>
+                <h3>Recent Bookings</h3>
+                <div id="adminBookingList" class="card-list compact-list"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/admin.js"></script>
+  </body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bus Ticket Booking</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Customer Portal</p>
+          <h1>Bus Ticket Booking</h1>
+          <p class="hero-copy">
+            Search buses, choose seats, confirm bookings, complete payment, and print tickets in a simple flow.
+          </p>
+        </div>
+        <div class="hero-status nav-box">
+          <nav class="top-nav">
+            <a class="nav-link active" href="/">Customer Dashboard</a>
+            <a class="nav-link" href="/admin">Admin Dashboard</a>
+          </nav>
+          <span id="healthBadge" class="badge neutral">Checking database...</span>
+          <p>Database: <strong>MySQL Connected Booking System</strong></p>
+        </div>
+      </header>
+
+      <section class="stats-grid customer-stats">
+        <article class="stat-card">
+          <span>Total Buses</span>
+          <strong id="totalBuses">0</strong>
+        </article>
+        <article class="stat-card">
+          <span>Live Bookings</span>
+          <strong id="activeBookings">0</strong>
+        </article>
+        <article class="stat-card">
+          <span>Customers</span>
+          <strong id="totalCustomers">0</strong>
+        </article>
+        <article class="stat-card">
+          <span>Paid Revenue</span>
+          <strong id="totalRevenue">Rs. 0</strong>
+        </article>
+      </section>
+
+      <main class="main-grid customer-layout">
+        <section class="panel stack-panel">
+          <div class="section-banner">
+            <h2>1. Search Buses</h2>
+            <p>Start by entering your route and travel date.</p>
+          </div>
+          <div class="panel inner-panel">
+            <form id="searchForm" class="grid-form">
+              <label>
+                From
+                <input type="text" id="fromInput" placeholder="e.g. Mysuru" />
+              </label>
+              <label>
+                To
+                <input type="text" id="toInput" placeholder="e.g. Bengaluru" />
+              </label>
+              <label>
+                Travel Date
+                <input type="date" id="travelDateInput" required />
+              </label>
+              <button type="submit" class="primary-btn">Search Buses</button>
+            </form>
+            <div id="busList" class="card-list"></div>
+          </div>
+        </section>
+
+        <section class="panel stack-panel">
+          <div class="section-banner">
+            <h2>2. Select Seats</h2>
+            <p>Select a bus and pick the seats you want.</p>
+          </div>
+          <div class="panel inner-panel">
+            <div id="selectedBusSummary" class="selection-summary empty-state">No bus selected yet.</div>
+            <div id="seatMap" class="seat-map"></div>
+            <div class="seat-legend">
+              <span><i class="seat available"></i> Available</span>
+              <span><i class="seat selected"></i> Selected</span>
+              <span><i class="seat booked"></i> Booked</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel stack-panel">
+          <div class="section-banner">
+            <h2>3. Confirm Booking</h2>
+            <p>Enter your details and save the ticket to the database.</p>
+          </div>
+          <div class="panel inner-panel">
+            <form id="bookingForm" class="grid-form">
+              <label>
+                Full Name
+                <input type="text" id="customerNameInput" required />
+              </label>
+              <label>
+                Email
+                <input type="email" id="emailInput" required />
+              </label>
+              <label>
+                Phone
+                <input type="tel" id="phoneInput" required />
+              </label>
+              <label>
+                Selected Seats
+                <input type="text" id="selectedSeatsInput" readonly placeholder="Choose seats from the map" />
+              </label>
+              <button type="submit" class="primary-btn">Confirm Booking</button>
+            </form>
+            <p id="bookingMessage" class="message"></p>
+          </div>
+        </section>
+
+        <section class="panel stack-panel full-width-panel">
+          <div class="section-banner">
+            <h2>4. Manage Your Booking</h2>
+            <p>Load bookings by email, pay pending tickets, cancel, or print.</p>
+          </div>
+          <div class="panel inner-panel">
+            <form id="bookingLookupForm" class="inline-form">
+              <input type="email" id="lookupEmailInput" placeholder="Enter your email to see your bookings" />
+              <button type="submit" class="secondary-btn">Load Bookings</button>
+            </form>
+            <div id="bookingList" class="card-list"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/customer.js"></script>
+  </body>
+</html>
